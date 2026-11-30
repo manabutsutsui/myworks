@@ -27,8 +27,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md md:col-span-5 md:max-w-none md:self-center">
-          <Image src={heroImage} alt="読書カレンダーのカレンダー画面を表示したiPhone" sizes="(min-width: 768px) 40vw, 90vw" loading="eager" fetchPriority="high" className="relative mx-auto h-auto w-full max-w-sm drop-shadow-[0_30px_40px_rgb(0_0_0/0.25)]" />
-          <p className="absolute -bottom-4 -left-4 bg-beige px-4 py-2 font-display text-lg tracking-wide uppercase sm:text-xl">Make it daily.</p>
+          <Image src={heroImage} alt="読書カレンダーのカレンダー画面を表示したiPhone" sizes="(min-width: 768px) 40vw, 90vw" loading="eager" fetchPriority="high" className="animate-hero-fade-in relative mx-auto h-auto w-full max-w-sm drop-shadow-[0_30px_40px_rgb(0_0_0/0.25)]" />
         </div>
       </div>
 

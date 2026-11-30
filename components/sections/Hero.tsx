@@ -1,4 +1,5 @@
-import { Placeholder } from "@/components/Placeholder";
+import Image from "next/image";
+import heroImage from "@/public/section/hero.png";
 
 export function Hero() {
   return (
@@ -12,7 +13,7 @@ export function Hero() {
             <span className="block">Big Habits.</span>
           </h1>
 
-          <p className="mt-8 max-w-md text-xs leading-6 font-bold tracking-[0.2em] uppercase">
+          <p className="mt-8 max-w-md text-lg leading-6 font-bold tracking-[0.2em] uppercase">
             創造を形に
             <br />
             世界中の人に届ける
@@ -26,8 +27,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-md md:col-span-5 md:max-w-none md:self-center">
-          {/* <span aria-hidden className="absolute -top-6 -right-10 aspect-square w-[85%] rounded-full bg-accent sm:-right-16" /> */}
-          <Placeholder label="Hero Image" dark className="relative aspect-[4/5] w-full shadow-2xl" />
+          <Image src={heroImage} alt="読書カレンダーのカレンダー画面を表示したiPhone" sizes="(min-width: 768px) 40vw, 90vw" loading="eager" fetchPriority="high" className="relative mx-auto h-auto w-full max-w-sm drop-shadow-[0_30px_40px_rgb(0_0_0/0.25)]" />
           <p className="absolute -bottom-4 -left-4 bg-beige px-4 py-2 font-display text-lg tracking-wide uppercase sm:text-xl">Make it daily.</p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { Placeholder } from "@/components/Placeholder";
 
-const services = ["iOS App Development", "Game Development", "UI / UX Design", "Web Development"];
+const services = ["SwiftUI", "Unity", "UI / UX Design", "Blender"];
 
 export function About() {
   return (
@@ -19,9 +19,7 @@ export function About() {
             Code.
           </h2>
 
-          <p className="mt-8 max-w-sm text-sm leading-7 text-ink/70">
-            個人で iOS アプリとゲームを開発しています。毎日少しずつ続けられること、触って気持ちいいことを大切に、企画からデザイン・実装・公開までを一人で手がけています。
-          </p>
+          <p className="mt-8 max-w-sm text-sm leading-7 text-ink/70">個人で iOS・ゲーム開発、3DCG制作をしています。毎日少しずつ続けられること、触って気持ちいいことを大切に、企画からデザイン・実装・公開までを一人で手がけています。</p>
 
           <a href="#works" className="mt-10 inline-flex w-fit items-center gap-3 text-[11px] font-bold tracking-[0.2em] uppercase transition hover:text-accent">
             Learn More <span aria-hidden>→</span>

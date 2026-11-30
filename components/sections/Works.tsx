@@ -30,7 +30,7 @@ export function Works() {
         <div className="flex items-end justify-between gap-6">
           <p className="flex items-center gap-6 text-[10px] font-bold tracking-[0.3em] uppercase">
             <span>03</span>
-            <span className="font-display text-3xl tracking-wide sm:text-4xl">Selected Works</span>
+            <span className="font-display text-3xl tracking-wide sm:text-4xl">Works</span>
           </p>
           <p className="hidden text-[10px] font-bold tracking-[0.2em] text-ink/60 uppercase sm:block">iOS Apps &amp; Games</p>
         </div>

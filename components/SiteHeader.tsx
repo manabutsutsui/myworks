@@ -15,7 +15,7 @@ export function SiteHeader() {
           <span className="hidden border-l border-ink/20 pl-4 text-[9px] leading-tight font-bold tracking-[0.2em] uppercase sm:block">
             Indie Developer
             <br />
-            iOS · Games · Web
+            iOS · Games · 3DCG
           </span>
         </a>
 
@@ -29,7 +29,6 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <span aria-hidden className="hidden h-3 w-3 rounded-full bg-ink sm:block" />
         </div>
       </nav>
     </header>

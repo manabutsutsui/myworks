@@ -1,14 +1,14 @@
-export type PublishedApp = {
+export type Work = {
   id: string;
   name: string;
   description: string;
-  features: string[];
+  features?: string[];
   icon: string;
   screenshot: string;
-  appStoreUrl: string;
+  appStoreUrl?: string;
 };
 
-export const apps: PublishedApp[] = [
+export const works: Work[] = [
   {
     id: "kokugo",
     name: "国語力問題集",
@@ -35,5 +35,13 @@ export const apps: PublishedApp[] = [
     icon: "/ios_app03/icon.png",
     screenshot: "/ios_app03/screenshot.png",
     appStoreUrl: "https://apps.apple.com/ja/app/%E8%AA%AD%E6%9B%B8%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC-%E6%97%A5%E3%80%85%E3%81%AE%E8%AA%AD%E6%9B%B8%E3%82%92%E3%82%AB%E3%83%AC%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A7%E8%A8%98%E9%8C%B2-%E8%AA%AD%E6%9B%B8%E7%AE%A1%E7%90%86/id6746183055",
+  },
+  {
+    id: "game01",
+    name: "射的ゲーム",
+    description: "お祭り屋台で的を撃つ",
+    icon: "/game01/icon.png",
+    screenshot: "/game01/screenshot.png",
+    appStoreUrl: "https://apps.apple.com/ja/app/%E5%B0%84%E7%9A%84%E3%81%A7%E3%82%B2%E3%83%83%E3%83%88-%E6%99%AF%E5%93%81%E3%82%92%E7%8B%99%E3%81%84%E6%92%83%E3%81%A1/id6816583617",
   },
 ];

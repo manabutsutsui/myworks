@@ -1,69 +1,104 @@
-import Image from "next/image";
+import { CopyEmail } from "@/components/CopyEmail";
+import { GameStage } from "@/components/GameStage";
+import { HeroRing } from "@/components/HeroRing";
+import { ScrollText } from "@/components/ScrollText";
+import { WorkPanel } from "@/components/WorkPanel";
+import { WorkStack } from "@/components/WorkStack";
+import { site } from "@/data/site";
+import { apps, games, works } from "@/data/works";
+
+const about = [
+  "個人で",
+  "iOSアプリと",
+  "ゲームの開発、",
+  "3DCG制作を",
+  "しています。",
+  "毎日少しずつ",
+  "続けられること、",
+  "触って",
+  "気持ちいいことを",
+  "大切に、",
+  "企画から",
+  "デザイン、",
+  "実装、",
+  "公開までを",
+  "一人で",
+  "手がけています。",
+];
+
+const skills = [
+  { name: "SwiftUI", use: "iOSアプリ開発" },
+  { name: "Unity", use: "ゲーム開発" },
+  { name: "Blender", use: "3DCG制作" },
+  { name: "UI / UX", use: "画面と体験の設計" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main id="main">
+      <section className="hero">
+        <HeroRing works={works} />
+        <h1 className="hero-title">
+          <span className="hero-line">
+            <span>創造を形に、</span>
+          </span>
+          <span className="hero-line">
+            <span>世界中の人に届ける。</span>
+          </span>
+        </h1>
+      </section>
+
+      <section id="works" aria-labelledby="works-title">
+        <div className="wrap pt-28 pb-16 md:pt-44 md:pb-24">
+          <h2 id="works-title" className="section-title reveal">
+            公開中の作品
+          </h2>
+          <p className="reveal mt-5 text-mist md:text-lg">
+            アプリ{apps.length}本とゲーム{games.length}本を、App Storeで配信しています。
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+        <WorkStack>
+          {apps.map((work) => (
+            <WorkPanel key={work.slug} work={work} />
+          ))}
+        </WorkStack>
+        {games.map((work) => (
+          <GameStage key={work.slug} work={work} />
+        ))}
+      </section>
+
+      <section id="about" aria-labelledby="about-title" className="wrap py-28 md:py-48">
+        <h2 id="about-title" className="text-lg font-bold text-mist">
+          自己紹介
+        </h2>
+        <ScrollText phrases={about} className="mt-8 md:mt-12" />
+        <dl className="mt-20 md:mt-32">
+          {skills.map((s) => (
+            <div key={s.name} className="skill reveal">
+              <dt className="wordmark text-3xl md:text-6xl">{s.name}</dt>
+              <dd className="text-sm text-mist md:text-lg">{s.use}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title" className="wrap pt-10 pb-28 md:pb-40">
+        <h2 id="contact-title" className="section-title reveal">
+          お問い合わせ
+        </h2>
+        <p className="reveal mt-5 max-w-xl leading-8 text-mist md:text-lg">
+          アプリへのご意見やご要望、開発のご相談は、メールまたはXからお気軽にどうぞ。
+        </p>
+        <a href={`mailto:${site.email}`} className="contact-mail wordmark reveal">
+          {site.email}
+        </a>
+        <div className="mt-8 flex flex-wrap gap-2">
+          <CopyEmail email={site.email} />
+          <a href={site.xUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+            X {site.xHandle}
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
